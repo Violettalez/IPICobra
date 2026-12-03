@@ -10,7 +10,7 @@
   --color-asphalt-light: #525953;
   --color-ochre: #c4933f;
   --color-ochre-hover: #ad7d2e;
-
+  --color-accent-red: #9f2315;
   --bg-primary: #f3f2ed;
   --bg-secondary: #ffffff;
   --bg-input: #f7f6f2;
@@ -33,6 +33,7 @@
 [data-theme="dark"] {
   --color-asphalt: #d5d8d2;
   --color-asphalt-light: #a8aea7;
+  --color-accent-red: #e74c3c;
 
   --bg-primary: #242725;
   --bg-secondary: #303430;

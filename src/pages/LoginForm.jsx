@@ -37,6 +37,7 @@ function LoginForm() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
+  
 
   const toggleTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");

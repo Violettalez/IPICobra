@@ -93,6 +93,8 @@ router.post("/user", async (req, res) => {
         firstName: user.firstName,
         lastName: user.lastName,
         phone: user.phone,
+        role: user.role,
+        avatar: user.avatar,
       },
     });
   } catch (error) {

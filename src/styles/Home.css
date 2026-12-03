@@ -1,0 +1,93 @@
+.user-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.profile-menu {
+  max-height: 100vh;
+  height: 100%;
+  width: 100%;
+  max-width: 300px;
+  padding: 20px 16px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-card);
+}
+.profile-menu .logout-bttn,
+.profile-menu .menu-bttn {
+  background: transparent;
+  border: none;
+}
+.profile-menu .logo {
+  font-size: 22px;
+  font-family: var(--font-logo);
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--color-asphalt);
+  padding: 8px 10px;
+  border: 4px solid var(--border-color);
+  width: fit-content;
+  max-width: fit-content;
+  display: block;
+  margin: 0;
+}
+.profile-top-bttns {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.top-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.user-main-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-direction: column;
+}
+.user-main-info .user-name {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-asphalt);
+}
+.user-main-info .user-role {
+  font-size: 12px;
+  color: var(--color-gray);
+}
+
+.profile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.profile-nav ul {
+  list-style: none;
+}
+.profile-nav a {
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+  text-decoration: none;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-button);
+  transition: var(--transition);
+}
+.profile-nav a:hover {
+  background: var(--bg-input);
+}
