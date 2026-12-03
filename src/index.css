@@ -1,0 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+:root {
+  font-family: "Inter", sans-serif;
+
+  --font-main: "Inter", sans-serif;
+  --font-logo: "Montserrat", sans-serif;
+
+  --color-asphalt: #343936;
+  --color-asphalt-light: #525953;
+  --color-ochre: #c4933f;
+  --color-ochre-hover: #ad7d2e;
+
+  --bg-primary: #f3f2ed;
+  --bg-secondary: #ffffff;
+  --bg-input: #f7f6f2;
+
+  --text-primary: #343936;
+  --text-secondary: #777d76;
+
+  --border-color: #e2e1da;
+
+  --shadow-card: 0 12px 40px rgba(39, 43, 39, 0.07);
+  --shadow-input: 0 2px 5px rgba(39, 43, 39, 0.03);
+
+  --radius-card: 16px;
+  --radius-input: 9px;
+  --radius-button: 9px;
+
+  --transition: 0.2s ease;
+}
+
+[data-theme="dark"] {
+  --color-asphalt: #d5d8d2;
+  --color-asphalt-light: #a8aea7;
+
+  --bg-primary: #242725;
+  --bg-secondary: #303430;
+  --bg-input: #272b28;
+
+  --text-primary: #e6e8e2;
+  --text-secondary: #9da39c;
+
+  --border-color: #414741;
+
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.2);
+  --shadow-input: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
