@@ -45,3 +45,34 @@
   color: #ffffff;
   font-weight: 600;
 }
+
+.calendar-nav {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 22px;
+  line-height: 1;
+  transition: var(--transition);
+}
+
+.calendar-nav:hover {
+  background: var(--bg-input);
+  color: var(--color-ochre);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
