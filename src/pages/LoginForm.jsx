@@ -5,9 +5,13 @@ function LoginForm() {
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
   const [isVisiblePassword, setVisiblePassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isNotificationVisible, setNotificationVisible] = useState(false);
   const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setErrorMessage("");
+
     try {
       const response = await fetch("http://localhost:5000/api/auth/login", {
         method: "POST",
@@ -18,17 +22,25 @@ function LoginForm() {
       });
 
       const data = await response.json();
-      console.log("Login response:", data);
 
       if (data.success) {
         sessionStorage.setItem("token", data.token);
-        console.log("Login successful:", data);
         navigate("/home");
       } else {
-        console.error("Login failed:", data.message);
+        setErrorMessage(data.message || "Login failed!");
+        setNotificationVisible(true);
+
+        setTimeout(() => {
+          setNotificationVisible(false);
+
+          setTimeout(() => {
+            setErrorMessage("");
+          }, 300);
+        }, 5000);
       }
     } catch (error) {
-      console.error("Error during login form submission:", error);
+      console.error("Error during login:", error);
+      setErrorMessage("Server connection error!");
     }
   };
 
@@ -37,7 +49,6 @@ function LoginForm() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
-  
 
   const toggleTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
@@ -45,6 +56,11 @@ function LoginForm() {
   };
   return (
     <div className="registration-page">
+      <div
+        className={`notification-window ${isNotificationVisible ? "show" : ""}`}
+      >
+        <p>{errorMessage}</p>
+      </div>
       <button onClick={toggleTheme} className="theme-toggle-bttn">
         <svg
           xmlns="http://www.w3.org/2000/svg"
