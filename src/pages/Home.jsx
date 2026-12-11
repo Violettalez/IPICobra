@@ -30,9 +30,12 @@ function Home() {
         body: JSON.stringify({}),
       });
       const data = await response.json();
+      if (response.status !== 200) {
+        data.error = "Failed to fetch user data";
+        sessionStorage.removeItem("token");
+        window.location.href = "/";
+      }
       setUserData(data.user);
-      console.log("User:", userData);
-      console.log("User data:", data);
     } catch (error) {
       console.error("Error fetching user data:", error);
     }
