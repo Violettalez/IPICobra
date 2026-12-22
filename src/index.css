@@ -11,7 +11,8 @@
   --color-ochre: #c4933f;
   --color-ochre-hover: #ad7d2e;
   --color-accent-red: #9f2315;
-  --color-bg-notification: #f8d7da;
+  --color-accent-green: #115e00;
+  --color-bg-notification: #ffffff;
   --bg-primary: #f3f2ed;
   --bg-secondary: #ffffff;
   --bg-input: #f7f6f2;
@@ -35,6 +36,7 @@
   --color-asphalt: #d5d8d2;
   --color-asphalt-light: #a8aea7;
   --color-accent-red: #e74c3c;
+  --color-accent-green: #1fa500;
 
   --bg-primary: #242725;
   --bg-secondary: #303430;
@@ -58,6 +60,7 @@
 body {
   min-width: 320px;
   min-height: 100vh;
+  overflow: hidden;
   background: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-main);

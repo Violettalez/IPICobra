@@ -7,6 +7,7 @@ import Obras from "./pages/Obras";
 import Employees from "./pages/Employees";
 import Messages from "./pages/Messages";
 import HomeDefault from "./pages/HomeDefault";
+import FilesPage from "./pages/Files";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="obras" element={<Obras />} />
         <Route path="employees" element={<Employees />} />
         <Route path="messages" element={<Messages />} />
+        <Route path="files" element={<FilesPage />} />
       </Route>
     </Routes>
   );

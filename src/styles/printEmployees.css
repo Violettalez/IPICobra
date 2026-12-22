@@ -1,0 +1,77 @@
+@media print {
+  /* Скрываем ненужные элементы */
+  .employees-actions-block,
+  .positive-notification-window,
+  .modal-overlay,
+  .no-employees-message,
+  .profile-menu,
+  .employees-page h1,
+  .theme-toggle-bttn {
+    display: none !important;
+  }
+
+  /* Убираем лишние отступы */
+  .employees-page {
+    padding: 0;
+    margin: 0;
+    width: 100% !important;
+  }
+  th,
+  td {
+    padding: 8px 10px !important;
+  }
+  td {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  /* Таблица на всю ширину */
+  .table-container {
+    width: 100% !important;
+    overflow: visible;
+    border-radius: 0px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    border: 1px solid #000;
+    padding: 4px;
+    color: #000 !important;
+  }
+
+  /* Скрываем колонку Actions */
+  th:last-child,
+  td:last-child,
+  td.actions,
+  th.dop-info,
+  td.dop-info,
+  th.status,
+  td.status {
+    display: none !important;
+  }
+
+  /* Убираем фон */
+  body {
+    background: white !important;
+  }
+  thead,
+  tbody {
+    width: 100% !important;
+  }
+  .print-only-info {
+    margin-bottom: 20px;
+    display: flex !important;
+    gap: 18px;
+    flex-direction: column;
+    p {
+      font-size: 14px;
+      display: block;
+      color: black !important;
+    }
+  }
+}

@@ -36,6 +36,7 @@ function Home() {
         window.location.href = "/";
       }
       setUserData(data.user);
+      console.log(userData);
     } catch (error) {
       console.error("Error fetching user data:", error);
     }

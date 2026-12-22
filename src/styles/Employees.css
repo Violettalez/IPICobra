@@ -1,0 +1,503 @@
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Table header */
+table thead {
+  background: var(--bg-input);
+}
+
+table th {
+  padding: 16px 20px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Table body */
+table td {
+  padding: 17px 20px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  border-bottom: 1px solid var(--border-color);
+}
+
+table tbody tr {
+  transition: background var(--transition);
+}
+
+table tbody tr:hover {
+  background: var(--bg-input);
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Action buttons */
+table td button {
+  padding: 7px 13px;
+  border-radius: var(--radius-button);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+/* Edit */
+table td button {
+  color: var(--color-asphalt);
+  background: transparent;
+  border: 1px solid var(--border-color);
+}
+table td.actions {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+table td button:hover {
+  color: var(--bg-secondary);
+  background: var(--color-ochre);
+  border-color: var(--color-ochre);
+}
+
+/* Delete */
+table td button:last-child {
+  color: var(--color-accent-red);
+  background: transparent;
+  border: 1px solid var(--color-accent-red);
+}
+
+table td button:last-child:hover {
+  color: #fff;
+  background: var(--color-accent-red);
+}
+.employees-page h1 {
+  margin-bottom: 20px;
+}
+
+/* Employees actions block */
+.employees-actions-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* Search, filter, sort */
+.search-filter-sort-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.search {
+  flex: 1;
+  max-width: 280px;
+}
+
+.search input,
+.filter select,
+.sort select {
+  width: 100%;
+  height: 42px;
+  padding: 0 13px;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-input);
+  outline: none;
+  font-family: var(--font-main);
+  font-size: 13px;
+  transition: border-color var(--transition);
+}
+
+.search input::placeholder {
+  color: var(--text-secondary);
+}
+
+.search input:focus,
+.filter select:focus,
+.sort select:focus {
+  border-color: var(--color-ochre);
+}
+
+.filter,
+.sort {
+  width: 160px;
+}
+
+.filter select,
+.sort select {
+  cursor: pointer;
+}
+
+/* Action buttons */
+.btns-block {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.btns-block button {
+  height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-button);
+  background: var(--bg-secondary);
+  color: var(--color-asphalt);
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+
+.btns-block button:hover {
+  border-color: var(--color-ochre);
+  color: var(--color-ochre);
+}
+
+/* Add Employee */
+.btns-block button:first-child {
+  background: var(--color-ochre);
+  border-color: var(--color-ochre);
+  color: #fff;
+}
+
+.btns-block button:first-child:hover {
+  background: var(--color-ochre-hover);
+  border-color: var(--color-ochre-hover);
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .employees-actions-block {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-filter-sort-block {
+    width: 100%;
+  }
+
+  .search {
+    max-width: none;
+  }
+
+  .btns-block {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .search-filter-sort-block {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search,
+  .filter,
+  .sort {
+    width: 100%;
+    max-width: none;
+  }
+
+  .btns-block {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .btns-block button {
+    width: 100%;
+  }
+}
+
+/* ===== Modal Overlay ===== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  background: rgba(20, 24, 21, 0.55);
+  backdrop-filter: blur(3px);
+
+  animation: modalFadeIn 0.2s ease;
+}
+
+/* ===== Modal Window ===== */
+
+.modal-window {
+  position: relative;
+
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 30px;
+
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+
+  box-shadow: var(--shadow-card);
+
+  animation: modalSlideIn 0.25s ease;
+}
+
+/* ===== Modal Title ===== */
+
+.modal-window h2 {
+  margin-bottom: 25px;
+  padding-right: 35px;
+
+  color: var(--color-asphalt);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ===== Close Button ===== */
+
+.close-modal-window-button {
+  position: absolute;
+  font-family: var(--font-logo);
+  top: 22px;
+  right: 22px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  border-radius: var(--radius-button);
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: 16px;
+  line-height: 1;
+
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+.close-modal-window-button:hover {
+  background: var(--bg-primary);
+  color: var(--color-accent-red);
+}
+
+/* ===== Modal Form ===== */
+
+.modal-window form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ===== Inputs, Selects, Textareas ===== */
+
+.modal-window input,
+.modal-window select,
+.modal-window textarea {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 11px 14px;
+
+  background: var(--bg-input);
+  color: var(--text-primary);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-input);
+
+  outline: none;
+
+  font-family: var(--font-main);
+  font-size: 14px;
+
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+.modal-window input::placeholder,
+.modal-window textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.modal-window input:focus,
+.modal-window select:focus,
+.modal-window textarea:focus {
+  border-color: var(--color-ochre);
+  box-shadow: 0 0 0 3px rgba(196, 147, 63, 0.13);
+}
+
+.modal-window select {
+  cursor: pointer;
+}
+
+.modal-window textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ===== Submit Button ===== */
+
+.modal-window form .submitBtn {
+  min-height: 45px;
+  margin-top: 7px;
+  padding: 12px 18px;
+
+  background: var(--color-ochre);
+  color: #ffffff;
+
+  border: none;
+  border-radius: var(--radius-button);
+
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background var(--transition),
+    transform var(--transition);
+}
+
+.modal-window form .submitBtn:hover {
+  background: var(--color-ochre-hover);
+}
+
+.modal-window form .submitBtn:active {
+  transform: scale(0.98);
+}
+
+/* ===== Modal Text ===== */
+
+.modal-window p {
+  margin-bottom: 15px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ===== Scrollbar ===== */
+
+.modal-window::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-window::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+
+/* ===== Animations ===== */
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 500px) {
+  .modal-window {
+    padding: 24px 20px;
+  }
+
+  .modal-window h2 {
+    font-size: 19px;
+  }
+}
+
+/* Delete user modal window*/
+.delete-modal-overlay p {
+  text-align: center;
+  font-size: 16px;
+}
+.delete-modal-overlay .btns-delete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.delete-modal-overlay button {
+  height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-button);
+  background: var(--bg-secondary);
+  color: var(--color-asphalt);
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+.delete-modal-overlay .submitDeleteBtn {
+  background: var(--color-ochre);
+  border-color: var(--color-ochre);
+  color: #fff;
+}
+td.dop-info,
+td.contscts {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.print-only-info {
+  display: none;
+}
+
+.password-block {
+  position: relative;
+}

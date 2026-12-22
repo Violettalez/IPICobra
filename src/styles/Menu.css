@@ -88,3 +88,76 @@
 .profile-nav a:hover {
   background: var(--bg-input);
 }
+
+/* Плавное изменение ширины */
+.profile-menu {
+  width: 300px;
+  min-width: 300px;
+  transition:
+    width 0.3s ease,
+    min-width 0.3s ease,
+    padding 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Свёрнутое меню */
+.profile-menu.close {
+  width: 75px;
+  min-width: 75px;
+  padding: 20px 8px;
+}
+
+/* Скрываем логотип */
+.profile-menu.close .logo {
+  display: none;
+}
+
+/* Скрываем информацию пользователя */
+.profile-menu.close .user-main-info {
+  display: none;
+}
+
+/* Скрываем кнопку выхода */
+.profile-menu.close .logout-bttn {
+  display: none;
+}
+
+/* Центрируем кнопку меню */
+.profile-menu.close .top-profile-header {
+  justify-content: center;
+}
+
+.profile-menu.close .profile-top-bttns {
+  justify-content: center;
+}
+
+/* Навигация */
+.profile-menu.close .profile-nav ul {
+  padding: 0;
+  margin: 0;
+}
+
+.profile-menu.close .profile-nav li {
+  width: 100%;
+}
+
+.profile-menu.close .profile-nav a {
+  justify-content: center;
+  padding: 12px 0;
+  gap: 0;
+  font-size: 0;
+  border-radius: 10px;
+}
+
+/* Иконки */
+.profile-menu.close .profile-nav svg {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  flex-shrink: 0;
+}
+
+/* Убираем календарь */
+.profile-menu.close .calendar-wrapper {
+  display: none;
+}

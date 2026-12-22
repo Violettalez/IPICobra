@@ -1,9 +1,11 @@
 import "../styles/Menu.css";
 import Calendar from "./Calendar";
 import { NavLink } from "react-router-dom";
+import { useState } from "react";
 function Menu({ userData, onLogout }) {
+  const [isMenuClosed, setIsMenuClosed] = useState(false);
   return (
-    <div className="profile-menu">
+    <div className={`profile-menu ${isMenuClosed ? "close" : ""}`}>
       <div className="profile-info">
         <div className="top-profile-header">
           <div className="logo">
@@ -29,10 +31,7 @@ function Menu({ userData, onLogout }) {
             </button>
             <button
               className="menu-bttn"
-              onClick={() => {
-                const menu = document.querySelector(".profile-menu");
-                menu.classList.toggle("close");
-              }}
+              onClick={() => setIsMenuClosed(!isMenuClosed)}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -55,7 +54,7 @@ function Menu({ userData, onLogout }) {
         <div className="user-main-info">
           {userData && (
             <img
-              src={userData.avatar}
+              src={"/" + userData.avatar}
               className="user-avatar"
               alt="User Avatar"
             />
@@ -66,11 +65,12 @@ function Menu({ userData, onLogout }) {
             </p>
           )}
           {userData && <p className="user-role">{userData.role}</p>}
+          {userData && <p className="user-company">{userData.company}</p>}
         </div>
         <nav className="profile-nav">
           <ul>
             <li>
-              <NavLink to="/home/profile">
+              <NavLink to="/home/profile" title="Profile">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="18"
@@ -90,7 +90,7 @@ function Menu({ userData, onLogout }) {
             </li>
 
             <li>
-              <NavLink to="/home/settings">
+              <NavLink to="/home/settings" title="Settings">
                 <svg
                   xmlns="http://w3.org"
                   width="18"
@@ -110,7 +110,7 @@ function Menu({ userData, onLogout }) {
             </li>
 
             <li>
-              <NavLink to="/home/obras">
+              <NavLink to="/home/obras" title="Building Projects">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="18"
@@ -132,7 +132,7 @@ function Menu({ userData, onLogout }) {
             </li>
 
             <li>
-              <NavLink to="/home/employees">
+              <NavLink to="/home/employees" title="Employees">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="18"
@@ -154,7 +154,7 @@ function Menu({ userData, onLogout }) {
             </li>
 
             <li>
-              <NavLink to="/home/messages">
+              <NavLink to="/home/messages" title="Messages">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="18"
@@ -171,9 +171,30 @@ function Menu({ userData, onLogout }) {
                 Messages
               </NavLink>
             </li>
+            <li>
+              <NavLink to="/home/files" title="Files">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                  <path d="M13 2v7h7M8 13h8M8 17h8" />
+                </svg>
+                Files
+              </NavLink>
+            </li>
           </ul>
         </nav>
-        <Calendar />
+        <div className="calendar-wrapper">
+          <Calendar />
+        </div>
       </div>
     </div>
   );
