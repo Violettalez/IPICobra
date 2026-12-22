@@ -140,11 +140,6 @@ table td button:last-child:hover {
   border-color: var(--color-ochre);
 }
 
-.filter,
-.sort {
-  width: 160px;
-}
-
 .filter select,
 .sort select {
   cursor: pointer;
@@ -500,4 +495,12 @@ td.contscts {
 
 .password-block {
   position: relative;
+}
+
+select {
+  max-width: fit-content;
+}
+
+.add-employee-form select {
+  max-width: 100% !important;
 }

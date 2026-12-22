@@ -163,7 +163,6 @@ router.post("/addNewEmployee", async (req, res) => {
       !dni_nie?.trim() ||
       !n_ss?.trim() ||
       !role ||
-      !type ||
       !login?.trim() ||
       !password
     ) {

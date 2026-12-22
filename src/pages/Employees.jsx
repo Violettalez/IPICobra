@@ -17,6 +17,7 @@ function Employees() {
   const [searchEmployee, setSearchEmployee] = useState("");
   const [filterEmployee, setFilterEmployee] = useState("");
   const [sortEmployee, setSortEmployee] = useState("");
+  const [filterEmployeeStatus, setFilterEmployeeStatus] = useState("");
 
   const deleteEmployee = async () => {
     console.log("Start deleting user " + deleteUserId);
@@ -134,6 +135,12 @@ function Employees() {
 
     return a[sortEmployee].localeCompare(b[sortEmployee]);
   });
+
+  const filteredEmployeesStatus = sortedEmployees.filter((employee) => {
+    if (filterEmployeeStatus === "") return true;
+
+    return employee.status.toLowerCase() === filterEmployeeStatus.toLowerCase();
+  });
   const printEmployees = () => {
     window.print();
   };
@@ -182,6 +189,16 @@ function Employees() {
               <option value="employee">Employee</option>
             </select>
           </div>
+          <div className="filter">
+            <select
+              value={filterEmployeeStatus}
+              onChange={(e) => setFilterEmployeeStatus(e.target.value)}
+            >
+              <option value="">Filter by Status</option>
+              <option value="active">Active</option>
+              <option value="archive">Archives</option>
+            </select>
+          </div>
           <div className="sort">
             <select
               value={sortEmployee}
@@ -203,12 +220,12 @@ function Employees() {
           </button>
         </div>
       </div>
-      {sortedEmployees.length === 0 && (
+      {filteredEmployeesStatus.length === 0 && (
         <div className="no-employees-message">
           <p>No employees found.</p>
         </div>
       )}
-      {sortedEmployees.length > 0 && (
+      {filteredEmployeesStatus.length > 0 && (
         <div className="table-container">
           <table>
             <thead>
